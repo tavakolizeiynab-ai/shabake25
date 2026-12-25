@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کتاب‌گرد | فروشگاه کتاب</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: white;
+    color: #222;
+    line-height: 1.8;
+}
+
+header {
+    background: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #222;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    color: #888;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 55px 8%;
+    gap: 30px;
+}
+
+.hero-text {
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 43%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.btn {
+    background: #222;
+    color: white;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.search {
+    text-align: center;
+    padding: 25px;
+}
+
+.search input {
+    width: 70%;
+    max-width: 450px;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.section {
+    padding: 40px 8%;
+}
+
+.section h2 {
+    text-align: center;
+    font-size: 27px;
+    margin-bottom: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 17px;
+}
+
+.card p {
+    color: #888;
+    font-size: 14px;
+}
+
+.price {
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.about {
+    text-align: center;
+    padding: 50px 10%;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+.about p {
+    color: #777;
+    margin-top: 12px;
+}
+
+.order {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 25px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+}
+
+.order h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.order input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.order button {
+    width: 100%;
+    margin-top: 12px;
+    font-size: 15px;
+}
+
+#result {
+    text-align: center;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #eee;
+    color: #777;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero img {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .order {
+        margin: 30px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 کتاب‌گرد</div>
+    <nav>
+        <a href="#home">خانه</a>
+        <a href="#products">کتاب‌ها</a>
+        <a href="#about">درباره ما</a>
+        <a href="#order">ثبت سفارش</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>دنیای کتاب‌ها همیشه جذاب است!</h1>
+        <p>
+            با انتخاب کتاب‌های مورد علاقه‌ات،
+            قدم به دنیایی پر از داستان و دانایی بگذار.
+        </p>
+        <a href="#products" class="btn">مشاهده کتاب‌ها</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=900"
+    alt="کتابخانه">
+</section>
+
+<div class="search">
+    <input type="text" id="search"
+    placeholder="جستجوی نام کتاب...">
+</div>
+
+<section class="section" id="products">
+    <h2>کتاب‌های فروشگاه</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600" alt="کتاب اول">
+            <div class="card-content">
+                <h3>دنیای شگفت‌انگیز</h3>
+                <p>داستانی جذاب و خواندنی</p>
+                <div class="price">۱۸۰,۰۰۰ تومان</div>
+                <button class="btn" onclick="chooseBook('دنیای شگفت‌انگیز')">سفارش</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600" alt="کتاب دوم">
+            <div class="card-content">
+                <h3>قدرت یادگیری</h3>
+                <p>برای رشد و موفقیت</p>
+                <div class="price">۲۲۰,۰۰۰ تومان</div>
+                <button class="btn" onclick="chooseBook('قدرت یادگیری')">سفارش</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=600" alt="کتاب سوم">
+            <div class="card-content">
+                <h3>رازهای طبیعت</h3>
+                <p>سفری به دنیای علم</p>
+                <div class="price">۱۵۰,۰۰۰ تومان</div>
+                <button class="btn" onclick="chooseBook('رازهای طبیعت')">سفارش</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=600" alt="کتاب چهارم">
+            <div class="card-content">
+                <h3>شروع دوباره</h3>
+                <p>داستانی الهام‌بخش</p>
+                <div class="price">۱۹۰,۰۰۰ تومان</div>
+                <button class="btn" onclick="chooseBook('شروع دوباره')">سفارش</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>درباره ما</h2>
+    <p>
+        کتاب‌گرد یک فروشگاه اینترنتی برای علاقه‌مندان
+        به کتاب و مطالعه است.
+    </p>
+</section>
+
+<section class="order" id="order">
+    <h2>فرم ثبت سفارش</h2>
+
+    <form id="orderForm">
+        <input type="text" id="firstName"
+        placeholder="نام" required>
+
+        <input type="text" id="lastName"
+        placeholder="نام خانوادگی" required>
+
+        <button type="submit" class="btn">
+            ثبت سفارش
+        </button>
+    </form>
+
+    <p id="result"></p>
+</section>
+
+<footer>
+    کتاب‌گرد | فروشگاه اینترنتی کتاب
+</footer>
+
+<script>
+const search = document.getElementById("search");
+
+search.addEventListener("input", function() {
+    let value = this.value.toLowerCase();
+
+    document.querySelectorAll(".card").forEach(card => {
+        let name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(value) ? "" : "none";
+    });
+});
+
+function chooseBook(name) {
+    document.getElementById("order").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let first = document.getElementById("firstName").value;
+    let last = document.getElementById("lastName").value;
+
+    document.getElementById("result").textContent =
+        "سفارش شما ثبت شد. ممنون " + first + " " + last + " عزیز ❤️";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
